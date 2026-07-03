@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" xmlns="http://www.w3.org/2000/svg">
+  <rect width="375" height="812" fill="#ffffff"/>
+  <rect x="0" y="0" width="375" height="56" fill="#0b5cff"/>
+  <text x="16" y="34" font-family="Inter, sans-serif" font-size="16" fill="#fff" font-weight="700">VAAA</text>
+  <g transform="translate(16,80)">
+    <text x="0" y="0" font-size="20" fill="#0f172a" font-weight="700">High converting landing</text>
+    <text x="0" y="28" font-size="14" fill="#374151">Mobile friendly layout for quick signups.</text>
+    <rect x="0" y="64" width="343" height="48" rx="8" fill="#10b981"/>
+    <text x="120" y="96" font-size="16" fill="#fff">Start Free</text>
+    <rect x="0" y="132" width="343" height="220" rx="12" fill="#f8fafc" stroke="#e6edf3"/>
+    <text x="16" y="160" font-size="16" fill="#0f172a">Lead capture</text>
+    <rect x="16" y="188" width="311" height="40" rx="8" fill="#fff" stroke="#e6edf3"/>
+    <text x="28" y="214" font-size="14" fill="#9aa4b2">Email or phone</text>
+  </g>
+</svg>

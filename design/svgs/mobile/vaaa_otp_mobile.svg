@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="375" height="812" viewBox="0 0 375 812" xmlns="http://www.w3.org/2000/svg">
+  <rect width="375" height="812" fill="#ffffff"/>
+  <rect x="0" y="0" width="375" height="56" fill="#0f172a"/>
+  <text x="16" y="34" font-family="Inter, sans-serif" font-size="16" fill="#fff" font-weight="700">VAAA + OTP</text>
+  <g transform="translate(16,80)">
+    <text x="0" y="0" font-size="18" fill="#0f172a">Verify with OTP</text>
+    <text x="0" y="26" font-size="14" fill="#374151">Enter your phone to receive a code.</text>
+    <rect x="0" y="56" width="343" height="44" rx="8" fill="#fff" stroke="#e6edf3"/>
+    <text x="12" y="84" font-size="14" fill="#9aa4b2">Phone number</text>
+    <rect x="0" y="110" width="343" height="44" rx="8" fill="#0b5cff"/>
+    <text x="120" y="140" font-size="16" fill="#fff">Send OTP</text>
+    <g transform="translate(0,170)">
+      <rect x="0" y="0" width="343" height="120" rx="8" fill="#f8fafc" stroke="#e6edf3"/>
+      <text x="12" y="26" font-size="16" fill="#0f172a">Enter OTP</text>
+    </g>
+  </g>
+</svg>

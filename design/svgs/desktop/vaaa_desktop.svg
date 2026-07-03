@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .bg { fill: #FFFFFF }
+      .header { fill: #0b5cff }
+      .muted { fill: #6b7280 }
+      .btn { fill: #10b981 }
+      .card { fill: #f8fafc; stroke: #e6edf3 }
+      .accent { fill: #0b5cff }
+      .logo { font: 700 20px 'Inter', sans-serif; fill: white }
+      .h1 { font: 700 40px 'Inter', sans-serif; fill: #0f172a }
+      .p { font: 400 16px 'Inter', sans-serif; fill: #374151 }
+    ]]></style>
+  </defs>
+  <rect class="bg" width="1440" height="900"/>
+  <!-- Header -->
+  <rect x="0" y="0" width="1440" height="72" fill="#0b5cff"/>
+  <text x="40" y="44" class="logo">VAAA</text>
+  <g transform="translate(1040,18)">
+    <rect x="0" y="8" rx="6" ry="6" width="120" height="36" fill="#ffffff" opacity="0.12"/>
+    <text x="16" y="32" fill="#fff" font-family="Inter, sans-serif" font-size="14">Get Started</text>
+  </g>
+  <!-- Hero -->
+  <g transform="translate(80,120)">
+    <text class="h1">VAAA Landing — Convert leads faster</text>
+    <text y="64" class="p">High-converting landing template tailored for VAAA flows — signups, accept, and OTP verification.</text>
+    <!-- CTA -->
+    <g transform="translate(0,110)">
+      <rect x="0" y="0" rx="8" ry="8" width="200" height="48" class="btn"/>
+      <text x="34" y="32" fill="#fff" font-family="Inter, sans-serif" font-size="16">Start Free</text>
+      <rect x="220" y="8" rx="8" ry="8" width="160" height="36" fill="#eff6ff" stroke="#dbeafe"/>
+      <text x="246" y="32" fill="#0b5cff" font-family="Inter, sans-serif" font-size="14">View demo</text>
+    </g>
+  </g>
+  <!-- Right visual card -->
+  <g transform="translate(880,140)">
+    <rect width="440" height="320" class="card" rx="12"/>
+    <text x="24" y="40" font-family="Inter, sans-serif" font-size="20" fill="#0f172a">Lead capture</text>
+    <rect x="24" y="64" width="392" height="40" rx="6" fill="#fff" stroke="#e6edf3"/>
+    <text x="36" y="90" font-size="14" fill="#9aa4b2">Email or phone</text>
+    <rect x="24" y="120" width="392" height="48" rx="6" fill="#10b981"/>
+    <text x="176" y="150" fill="#fff" font-size="16">Claim Free Trial</text>
+  </g>
+  <!-- Features -->
+  <g transform="translate(80,480)">
+    <rect x="0" y="0" width="1280" height="320" fill="none"/>
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="360" height="200" rx="12" fill="#ffffff" stroke="#eef2f7"/>
+      <text x="24" y="40" font-size="18" fill="#0f172a">Fast Setup</text>
+      <text x="24" y="68" font-size="14" class="muted">Launch a landing page in minutes</text>
+    </g>
+    <g transform="translate(420,0)">
+      <rect x="0" y="0" width="360" height="200" rx="12" fill="#ffffff" stroke="#eef2f7"/>
+      <text x="24" y="40" font-size="18" fill="#0f172a">Accept Payments</text>
+      <text x="24" y="68" font-size="14" class="muted">Multiple methods: Card, MPS, Wallet</text>
+    </g>
+    <g transform="translate(840,0)">
+      <rect x="0" y="0" width="360" height="200" rx="12" fill="#ffffff" stroke="#eef2f7"/>
+      <text x="24" y="40" font-size="18" fill="#0f172a">OTP Secure</text>
+      <text x="24" y="68" font-size="14" class="muted">Built-in OTP flows for verification</text>
+    </g>
+  </g>
+</svg>
