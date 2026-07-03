@@ -1,0 +1,215 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background: url('/images/extend/bg_btnoticias_daily_343.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*text-align: center;*/
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+
+#call_to_action {
+    /*display: inline-block;*/
+    /*vertical-align: middle;*/
+    /*position: relative;*/
+    /*margin: 0 auto;*/
+    /*z-index: 4;*/
+}
+
+.text-title {
+    font-size: 30px;
+    color: #fff;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-top {
+}
+
+.img-box {
+    width: 40%;
+    height: 100%;
+    min-height: 300px;
+    background: url('/images/extend/img_btnoticias_daily_343.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn, .label_pin {
+    width: 90%;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #fff;
+}
+
+#msisdn,
+#pin {
+    display: block;
+    width: 190px;
+    height: 45px;
+    margin: 5px auto;
+    padding-left: 20px;
+    text-align: center;
+    font-size: 25px;
+    color: #008c99;
+    border-radius: 0px;
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #ffffff;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    width: 241px;
+    height: 55px;
+    margin: 5px auto;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 50px;
+    color: #ffe800;
+    background: #2b9cac;
+    border-radius: 0;
+    border-bottom: 2px solid #2b9cac;
+    box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    -moz-box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    -webkit-box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    border-style: none
+}
+
+#send_msisdn:active, #send_pin:active, #send_clic:active {
+    color: #fff;
+    background: #2ab8ca;
+}
+
+#send_msisdn:hover, #send_pin:hover, #send_clic:hover {
+    background: #2b9cac;
+    color: #fff;
+    cursor: default;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 2px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #FFF;
+    background: #159599;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto;
+        width: 50%;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 180px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 160vh;
+    }
+
+    .img-box {
+        /*display: none;*/
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

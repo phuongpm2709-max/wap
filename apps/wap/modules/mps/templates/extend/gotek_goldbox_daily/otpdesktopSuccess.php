@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Gold Box</title>
+    <link media="all" type="text/css" rel="stylesheet" href="/css/bootstrap.min.css">
+    <link media="all" type="text/css" rel="stylesheet" href="/css/extend/goldbox.css">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h4>GoldenBox Daily</h4>
+    </div>
+</header>
+<main class="main home-page">
+    <div class="home-header-body">
+        <div class="title">
+            <span>Golden Box</span>
+        </div>
+        <div class="call-to-action">
+            <?php $sfUser = sfContext::getInstance()->getUser(); ?>
+            <?php
+            $sfCMD = sfContext::getInstance()->getUser();
+            $token = md5($sfUser->getAttribute('cpRequestId'));
+            $sfUser->setAttribute('csrf_token', $token);
+            // -- Test Cookie
+            sfContext::getInstance()->getResponse()->setCookie('csrf_token', $token, time() + 24 * 3600);
+            ?>
+
+            <?php if ($formCheckout->getDefault('charged') > 0): ?>
+                <?php echo $formCheckout->renderFormTag(url_for('mps/landingOtpSubmit'), array('method' => 'post', 'class' => 'form')) ?>
+                <div class="label_msisdn">Enter the PIN code:</div>
+                <?php
+                if ($sfUser->getAttribute('error_message', null) != null):
+                    ?> <label style="color: red"> <?php
+                    echo $sfUser->getAttribute('error_message', null);
+                    ?> </label> <?php
+                endif;
+                $tmpmsisdn = $sfUser->getAttribute('msisdn', null);
+                ?>
+
+                <input type="hidden" id="csrf_token" value="<?php echo $token ?>" name="csrf_token"/>
+                <input type="text" maxlength="6" name="confirm_otp" id="pin" required value=""
+                       oninvalid="this.setCustomValidity('Enter the PIN sent to your cell')"
+                       oninput="setCustomValidity('')"
+                       title="Enter the PIN sent to your cell"/>
+                <button type="submit" name="send_pin" id="send_pin" class="send_pin"
+                        value="">Submit
+                </button>
+            <?php else: ?>
+                <p>System error, can't pay</p>
+                <a href="<?php echo url_for2('cancel', array('charged' => $formCheckout->getDefault('charged'))) ?>"
+                   class="link-cancel">
+                    <input type="button" value="Back" class="button-cancel"/>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-text">
+        GOLDEN BOX ON METFONE
+    </div>
+    <div class="copyright">
+        ©Coppyright 2019.All right reserved
+    </div>
+</footer>
+</body>
+</html>

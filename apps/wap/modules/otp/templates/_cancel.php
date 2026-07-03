@@ -1,0 +1,1 @@
+<body onload="history.go(-2)"></body>

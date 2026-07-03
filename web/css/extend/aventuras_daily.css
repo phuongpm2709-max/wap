@@ -1,0 +1,174 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+/*HEADER*/
+.header {
+    overflow: hidden;
+    color: #898A8A;
+    font-size: 10px;
+    background: #00011c url("/images/extend/aventuras/header.jpg") repeat-x bottom;
+}
+
+header::after{
+    background: url("/images/extend/aventuras/header2.jpg") no-repeat center 0;
+}
+
+.header .sub-header-2{
+    font-size: 20px;
+    color: #fff;
+}
+
+/*BODY*/
+.home-page {
+    min-height: calc(100vh - 80px);
+    background-image: url("/images/extend/aventuras/banner_1.jpg");
+    background-color: #fff;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.home-header-body {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.label_msisdn{
+    font-size: 20px;
+    color: #fff;
+    padding: 20px 0;
+    display: inline-block;
+}
+
+
+
+#msisdn, #pin{
+    height: 40px;
+    color: #626069;
+    width: 60%;
+    text-align: center;
+    border: 1px solid #626069;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    -webkit-border-radius: 40px;
+    box-shadow: none;
+    width: 70%;
+    padding: .5em 0;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .5s ease-in-out;
+    margin: 10px auto;
+
+    /*background: url("../img/btn.png");*/
+    background: #ff9d00 !important;
+}
+
+#send_msisdn:hover, #send_pin:hover{
+    background-color: #fff !important;
+    color: #ed1c24;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+    margin-top: 20px;
+}
+
+#openerDialogTyC{
+    color: #fff;
+}
+
+#img-footer{
+    background: url("/images/extend/aventuras/footer.png") no-repeat center;
+    position: absolute;
+    width: 100%;
+    height: 120px;
+    bottom: 20px;
+}
+
+
+/*FOOTER*/
+.footer {
+    background: #00011f;
+    color: #fff;
+    text-align: center;
+}
+
+.footer .footer-text{
+    font-size: 30px;
+}
+
+.footer .copyright{
+    background: #00011f;
+    color: #fff;
+    font-size: 10px;
+    padding: 10px;
+}
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    .home-page {
+        min-height: calc(100vh - 120px);
+    }
+
+    .home-header-body{
+        position: relative;
+        padding: 50px 0px;
+    }
+
+    .block-img img{
+        width: 100%;
+    }
+
+    .call-to-action{
+        width: 90%;
+        margin: 0 auto;
+    }
+    
+    #img-footer{
+        display: none;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 200px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

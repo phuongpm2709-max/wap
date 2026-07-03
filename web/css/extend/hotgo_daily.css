@@ -1,0 +1,138 @@
+body {
+    font-family: "Barlow Mono", "Helvetica Neue", Helvetica, Arial;
+}
+
+.container-bg {
+    margin: 0 auto;
+    background-position: center;
+    height: 48rem;
+    background-image: url("/images/extend/hotgo_daily/pareja1B.jpg");
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.container-bg .body {
+    width: 100%;
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    color: white;
+    padding: 0px 50px;
+
+}
+
+.body .text-content {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 50px;
+    width: 400px;
+    text-transform: uppercase;
+}
+
+
+.body .text-color {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 30px 0px;
+    width: 250px;
+    color: gold;
+    font-size: 2rem;
+
+}
+
+.body .form {
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.form label,
+span {
+    font-size: 12px;
+}
+
+.form .text {
+    height: 35px;
+    outline: none;
+    width: 90%;
+    border: none;
+    border-radius: 5px;
+    padding: 0px 10px;
+}
+
+.form .button {
+    font-size: 1.5rem;
+    cursor: point;
+    padding: 10px 20px;
+    background: red;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: white;
+    outline: none;
+    border: none;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+
+.container-bg .footer {
+    position: absolute;
+    bottom: 0;
+    height: 100px;
+    background: rgba(0, 0, 0, 0);
+    left: 5%;
+    display: flex;
+    align-items: center;
+    padding: 0px 43px;
+    width:80rem;
+}
+
+.container-bg .footer img{
+    padding-right: 15px;
+}
+
+.body .text-description {
+    position: absolute;
+    top: 10%;
+    right: 20%;
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    gap: 10px;
+    text-align: right;
+}
+
+.text-description span {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.897);
+}
+
+.text-description label {
+    font-weight: bold;
+}
+
+.logo_hotgo{
+    max-width: 420px;
+    height: 89px;
+    background-image: url("/images/extend/hotgo_daily/Artboard_10.png");
+    background-repeat: no-repeat;
+}
+
+@media only screen and (max-width: 800px) {
+    .text-description span,label{
+        display:none;
+    }
+  }
+  
+  @media only screen and (max-width: 730px) {
+      .footer{
+          display: none;
+      }
+  }
+

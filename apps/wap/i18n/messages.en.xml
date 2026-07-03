@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<xliff version="1.0">
+  <file original="global" source-language="en_US" datatype="plaintext">
+    <body>
+      <trans-unit>
+        <source>landing.title_header</source>
+        <target>Solo Games</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.text_head</source>
+        <target>Join Bakno. Subscription 1.80 inc VAT daily</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.text_title</source>
+        <target>Addict to the GAMES?</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.text_sub_title</source>
+        <target>Download the best for your cel!</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.label_input_phone</source>
+        <target>Enter your cell phone number:</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.label_checkbox</source>
+        <target>I accept Terms and Conditions</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.label_button</source>
+        <target>REQUEST YOU</target>
+      </trans-unit>
+      <trans-unit>
+        <source>landing.text_footer</source>
+        <target>Price S / 1.80 inc. IGV daily. Service provided by Movíl Entertainment of Peru S.A.C. RUC 20543208842. Avenida Alejandro Velasco Astete 2609, Surco, Lima, Peru. Help? sac.pe@3dm.com.co The operator is not responsible for the service.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,246 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background-color: rgba(13, 155, 208, 0.80);
+    background-image: url('/images/extend/playon_games_daily/games_background_desktop.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+/*    width: 100%;
+    text-align: center;*/
+    position: absolute;
+    display: flex;
+    top: 50%;
+    left: 50%;
+    border-radius: 10px;
+    background: rgba(25, 30, 33, 0.6);
+    padding: 20px;
+    transform: translate(-50%, -26%);
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+/*    display: table-cell;
+    vertical-align: middle;
+    text-align: center;*/
+/*    display: flex;
+    align-content: center;
+    justify-content: center;*/
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.text-title {
+    display: block;
+    color: #fff;
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+.text-sub-title {
+    display: block;
+    color: #ff8e8d;
+    font-size: 30px;
+}
+
+.img-top {
+    width: 100%;
+    height: 295px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.box-img {
+    height: 100px;
+    background-image: url('../../images/extend/playon_games_daily/games_maintext.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+.label_msisdn, .label_pin {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: lighter;
+    color: #ffffff;
+}
+
+#msisdn, #pin {
+    display: block;
+    width: 200px;
+    height: 35px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    background: #eaf1fb;
+    border: 1px solid #1aaddb;
+    border-radius: 0;
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #ffffff;
+}
+
+#send_msisdn, #send_pin, #send_clic {
+    width: 200px;
+    height: 45px;
+    margin: 10px auto;
+    font-size: 20px;
+    line-height: 10px;
+    color: #fff;
+    border-radius: 0;
+    background: #f46665;
+    border: 0;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    z-index: 9999;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto;
+        width: 50%;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+    #container {
+        position: absolute;
+        /* display: flex; */
+        top: 50%;
+        left: 50%;
+         border-radius: unset; 
+         background: unset; 
+         padding: unset; 
+        transform: translate(-50%, -23%);
+        width: 100%;
+    }
+    #container section {
+        background: rgba(25, 30, 33, 0.6);
+    }
+    #msisdn, #pin {
+        width: 140px;
+        height: 28px;
+    }
+    #send_msisdn, #send_pin {
+        width: 140px;
+        height: 40px;
+    }
+    .text-title {
+        font-size: 30px;
+    }
+    .text-sub-title {
+        font-size: 24px;
+    }
+    .label_msisdn {
+        font-size: 18px;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 180px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 150vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        display: none;
+    }
+
+    .text-title {
+        font-size: 22px;
+    }
+
+    .text-sub-title {
+        font-size: 20px;
+    }
+
+    .label_msisdn, .label_pin{
+        font-size: 18px;
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+}

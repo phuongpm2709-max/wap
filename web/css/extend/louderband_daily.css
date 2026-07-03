@@ -1,0 +1,354 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Apr 26, 2023, 9:02:49 AM
+    Author     : tienld17
+*/
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background: url('/images/extend/louderband_daily/1400x900.png');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    /*position: absolute;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*height: 100%;*/
+    /*margin: 0 auto;*/
+    /*text-align: center;*/
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    /*display: table;*/
+    /*position: fixed;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*margin: 20px auto 0;*/
+    /*height: 100%;*/
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*text-align: center;*/
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+}
+
+#call_to_action {
+    /*display: inline-block;*/
+    /*vertical-align: middle;*/
+    /*position: relative;*/
+    /*margin: 0 auto;*/
+    /*z-index: 4;*/
+}
+
+.text-title {
+    font-size: 30px;
+    color: #fff;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-box {
+    width: 30%;
+    height: 100%;
+    min-height: 300px;
+    /*background: url('/images/extend/louderband_daily/Color.png');*/
+    background: url('/images/extend/louderband_daily/louderband-white-300dpi.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn {
+    width: 90%;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #fff;
+}
+
+.label_pin {
+    width: 100%;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #fff;
+}
+
+.confirm_msisdn {
+	width: 275px;
+	height: 50px;
+	border: 2px solid #9acd32;
+	font-size: 14px;
+	padding: 10px 5px;
+	color: #000;
+	border-radius: 50px;
+	background: #ffffff;
+	outline: none;
+}
+
+.form-group-4 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px;
+    gap: 12px;
+
+    width: 350px;
+    /*height: 44px;*/
+    /*height: 45px;*/
+    height: 35px;
+
+    background: #F1F1F1;
+    /*border-radius: 22px;*/
+    border-radius: 30px;
+
+    margin: 0px auto;
+    /*margin-top: 39px;*/
+    margin-top: 20px;
+}
+
+.form-group-4 img {
+    width: 40px;
+    height: 40px;
+}
+
+.form-group-4 input {
+    border: none;
+    background: #f1f1f1;
+    height: 35px;
+    width: 80%;
+    border-radius: 22px;
+}
+
+.form-group-4 input:focus-visible {
+    outline: 0px;
+}
+
+.form-group-4 input::placeholder {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    /* identical to box height */
+
+    color: #999999;
+
+}
+
+.form-label-4 {
+	position: absolute;
+	top: 50%;
+	left: 2rem;
+	transform: translateY(-50%);
+	font-size: 16px;
+	color: #000;
+	transition: all .25s linear;
+	pointer-events: none;
+}
+.confirm_msisdn:focus ~ .form-label-4,
+.confirm_msisdn:not(:focus):valid ~ .form-label-4 {
+	transform: translateY(50%);
+	top: -40%;
+	left: 1rem;
+	font-size: 17px;
+	padding: 0 .3rem;
+	background-color: white;
+	color: #000;
+}
+
+#msisdn,
+#pin {
+    /*display: block;*/
+    display: flex;
+    /*width: 290px;*/
+    width: 300px;
+    height: 25px;
+    margin: 10px auto;
+    /*padding-left: 20px;*/
+    /*padding-left: 30px;*/
+    text-align: center;
+    font-size: 15px;
+    /*color: #008c99;*/
+    /*border-radius: 50px;*/
+    /*border: 2px solid;*/
+}
+
+#terms {
+    margin: 15px auto 10px;
+    color: #ffffff;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    width: 241px;
+    /*height: 55px;*/
+    height: 40px;
+    /*margin: 5px auto;*/
+    margin: 10px auto;
+    /*font-size: 25px;*/
+    font-size: 14px;
+    font-weight: bold;
+    /*line-height: 50px;*/
+    /*color: #ffe800;*/
+    color: #9acd32;
+    background: #e82344;
+    border-radius: 30px;
+    border-bottom: 2px solid #e82344;
+    box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    -moz-box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    -webkit-box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, .55);
+    border-style: outset;
+}
+
+#send_msisdn:active,
+#send_pin:active,
+#send_clic:active {
+    color: #79ccef;
+    background: #ff5370;
+}
+
+#send_msisdn:hover,
+#send_pin:hover,
+#send_clic:hover {
+    background: #e82344;
+    color: #79ccef;
+    cursor: default;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+u {
+    /*background-color: #ffffff;*/
+    color: #ffffff;
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 2px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #FFF;
+    /*background: #159599;*/
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto 15px;
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    #send_msisdn,
+    #send_pin,
+    #send_clic,
+    #send_confirm,
+    #send_submit {
+        max-width: 90%;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-box {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+    .img-box {
+        min-height: 170px;
+    }
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 150px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    .img-box {
+        display: none;
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

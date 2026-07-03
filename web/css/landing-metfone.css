@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css?family=Nunito&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+
+#wrapper {
+    height: calc(100vh - 180px);
+    font-family: 'helvetica';
+    background-color: rgba(13, 155, 208, 0.80);
+    background: url('/images/bg_default.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+
+    width: 50%;
+    text-align: center;
+}
+
+.center {
+    /*display: flex;*/
+    align-content: center;
+    justify-content: center;
+}
+
+
+.bt-head {
+    width: 100%;
+    height: 80px;
+    background: #DB1A20;
+}
+
+.w90 {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.w80 {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.float-left {
+    width: 137px;
+    height: 46px;
+    float: left;
+}
+
+.float-left img {
+    width: 184px;
+    height: 44px;
+    position: absolute;
+    top: 2%;
+    left: 10%;
+}
+
+.float-right {
+    position: absolute;
+    width: 250px;
+    height: 59px;
+    background: #4CB9CA;
+    right: 0;
+}
+
+.float-right img {
+    width: 130px;
+    height: 40px;
+    position: absolute;
+    top: 15%
+}
+
+#call_to_action {
+    /*position: absolute;*/
+    /*top: 30%;*/
+    /*padding: 2.5rem;*/
+    /*border-radius: .25rem;*/
+    /*left: 15%;*/
+}
+
+.text-title {
+    font-family: 'Nunito', sans-serif;
+    display: block;
+    letter-spacing: -2px;
+    font-size: 48px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 54px;
+    margin: 0 0 8px 0;
+    overflow: hidden;
+    max-height: 112px;
+}
+
+.text-sub-title {
+    display: block;
+    color: #ff8e8d;
+    font-size: 30px;
+}
+
+
+.label_msisdn, .label_pin {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: lighter;
+    color: #ffffff;
+}
+
+#msisdn, #pin {
+    background: url('/images/ic_input_phone.png') 32px center/20px 33px no-repeat #fff;
+    max-width: 250px;
+    padding-left: 73px;
+    padding-right: 12px;
+    height: 45px;
+    color: #4a4a4a;
+    font-size: 17.5px;
+    border-radius: 30px;
+    outline: none
+}
+
+@-webkit-keyframes autofill {
+    to {
+        background: url('/images/ic_input_phone.png') 32px center/20px 33px no-repeat #fff;
+    }
+}
+
+input:-webkit-autofill#msisdn {
+    -webkit-animation-name: autofill;
+    -webkit-animation-fill-mode: both;
+}
+
+#terms {
+    margin: 10px auto 0;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+#send_msisdn, #send_pin, #send_clic {
+    width: 200px;
+    height: 45px;
+    margin: 10px auto;
+    font-size: 20px;
+    line-height: 10px;
+    color: #ffffff;
+    border-radius: 2rem;
+    border: 1px solid #DB1A20;
+    background: #DB1A20;
+    border: 0;
+    outline: none
+}
+
+#send_msisdn:hover, #send_pin:hover, #send_clic:hover {
+    background-color: #fff;
+    color: #DB1A20;
+    border: 1px solid #d2d2d2;
+}
+
+.footer {
+    /*position: absolute;*/
+    font-family: 'Nunito', sans-serif;
+    /*bottom: 0;*/
+    /*width: 100%;*/
+    /*height: 90px;*/
+    font-size: 13px;
+    font-weight: 500;
+    background: #DB1A20;
+    color: #2b2b2b;
+    padding: 50px 0 60px;
+}
+
+.logo-footer {
+    float: left;
+    /*padding: 25px 0 15px 0;*/
+}
+
+.logo-footer img {
+    margin-left: 6%;
+}
+
+.social-link {
+    float: right;
+    /*padding: 20px 0 0 0;*/
+}
+
+.social-link ul {
+    list-style: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.social-link ul li {
+    float: left;
+    margin-left: 30px;
+    color: #ffffff;
+}
+
+.fa-stack {
+    position: relative;
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+    line-height: 2em;
+    vertical-align: middle;
+}
+
+.social-link ul li .text {
+    font-size: 18px;
+}
+
+/*@media only screen and (min-width: 768px) and (max-width: 1000px) {*/
+/*    #call_to_action {*/
+/*        left: 20%;*/
+/*    }*/
+
+/*    .social-link ul {*/
+/*        padding: 0;*/
+/*    }*/
+
+/*    .social-link ul li {*/
+/*        width: 100%;*/
+/*    }*/
+
+/*    .social-link {*/
+/*        padding: 0px 0 0 0;*/
+/*    }*/
+/*}*/
+
+/*@media only screen and (max-width: 767px) {*/
+/*    #wrapper {*/
+/*        background: url('/images/bg_default_mobile.jpg') no-repeat center right;*/
+/*        background-attachment: scroll;*/
+/*    }*/
+
+/*    #call_to_action {*/
+/*        left: 5%;*/
+/*        top: 15%;*/
+/*    }*/
+
+/*    .float-right {*/
+/*        width: 150px;*/
+/*    }*/
+
+/*    .text-title {*/
+/*        color: #ffd600;*/
+/*        font-size: 30px;*/
+/*    }*/
+
+/*    #msisdn, #pin {*/
+/*        max-width: 200px;*/
+/*    }*/
+
+/*    .w80 {*/
+/*        width: 90%;*/
+/*    }*/
+
+/*    .logo-footer img {*/
+/*        width: 130px;*/
+/*    }*/
+
+/*    .social-link {*/
+/*        padding: 0;*/
+/*    }*/
+
+/*    .social-link ul {*/
+/*        padding: 0;*/
+/*    }*/
+
+/*    .social-link ul li {*/
+/*        margin-left: 0;*/
+/*        width: 100%;*/
+/*    }*/
+/*}*/
+
+/*@media only screen and (max-width: 480px) {*/
+/*    #call_to_action {*/
+/*        left: 5%;*/
+/*        top: 15%;*/
+/*    }*/
+/*}*/
+
+/*@media only screen and (max-width: 320px) {*/
+/*    #call_to_action {*/
+/*        top: 15%;*/
+/*        padding: 0;*/
+/*    }*/
+/*}*/
+
+
+/* All Mobile Sizes HUYTD */
+@media only screen and (max-width: 767px) {
+    #wrapper{
+        min-height: 100vh;
+    }
+
+    #container section {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 20px 0 20px;
+        text-align: center;
+    }
+
+    .logo-footer, .social-link {
+        float: none;
+    }
+
+    .social-link {
+        padding-top: 10px;
+    }
+
+    .social-link ul li {
+        float: none;
+        margin-left: 0px;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .text-title{
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 240px) {
+    .fa-stack{
+        display: none;
+    }
+
+    #msisdn, #pin{
+        padding: 0px ;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

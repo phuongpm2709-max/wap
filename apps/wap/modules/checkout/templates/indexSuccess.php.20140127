@@ -1,0 +1,38 @@
+<?php 
+    $sfUser = sfContext::getInstance()->getUser(); 
+?>
+<?php if ($formCheckout->getDefault('cp_id') > 0): ?>
+    <p>Công ty <b><?php echo $sfUser->getAttribute('nameTrade', null); ?></b></p>
+    <?php echo $formCheckout->renderFormTag(url_for('checkout/pay?id=' . $formCheckout->getDefault('cp_id')), array('method' => 'post', 'class' => 'form')) ?>
+    <p>Bạn có đồng ý mua <b><?php echo $sfUser->getAttribute('nameItem', null); ?></b> 
+        với giá <b><?php echo $sfUser->getAttribute('amount', null); ?> VNĐ</b>
+        hay không?</p>
+    <?php
+    $token = sha1($formCheckout->getCSRFToken() . strtotime("now"));
+    $sfUser->setAttribute('csrf_token', $token);
+    // -- Test Cookie    
+    ?>
+    <?php if($sfUser->getAttribute('cpCode') == '001'):?>
+        <p>        
+            Mã xác nhận thanh toán: <input name="number" type="text" size="3">            
+            <img src="/captcha.php?m=<?php echo urlencode($sfUser->getAttribute('encrypted'))?>"/>
+        </p>
+        <?php  if($sfUser->getAttribute('err_captcha') > 0)
+            echo 'Mã xác nhận không hợp lệ';
+        ?>
+    <?php endif;?>
+    <input type="hidden" name="csrf_token" id="csrf_token" value="<?php echo $token?>" />
+    <input type="submit" value="Thanh toán" class="button-cancel"/>         
+    <a href="<?php echo url_for2('cancel', array('id' => $formCheckout->getDefault('cp_id'))) ?>" class="link-cancel">
+        <input type="button" value="Hủy bỏ" class="button-cancel"/>
+    </a>
+    </form>
+<?php else: ?>
+    <p>Hệ thống lỗi, không thể thanh toán</p>   
+    <a href="<?php echo url_for2('cancel', array('id' => $formCheckout->getDefault('cp_id'))) ?>" class="link-cancel">
+        <input type="button" value="Quay lại" class="button-cancel"/>
+    </a>
+<?php endif; ?>
+<a href="http://mclip.vn/thethao?source=thethao3">
+  <img src="/images/mclip.jpg"/>
+</a>

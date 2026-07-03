@@ -1,0 +1,309 @@
+@font-face {
+    font-family: Nunito;
+    src: url('/fonts/gokids_daily/Nunito-Regular.ttf');
+}
+
+body,
+html { 
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito' !important;
+    font-family: 'Nunito';
+    font-style: normal;
+}
+
+
+
+input {
+    font-family: 'Nunito';
+}
+
+
+
+
+#wrapper {
+    height: 100vh;
+    /* font-family: 'helvetica'; */
+    background-color: #ff8e8d;
+    background-image: url('/images/extend/gokids_daily/backgroud1.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*text-align: center;*/
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+
+.box {
+    margin: 0px auto;
+    width: 716px;
+    height: 500px;
+    /* left: 362px;
+    top: 265px; */
+
+    background: #FFFFFF;
+    box-shadow: 0px 30px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    z-index: 100;
+    background-color: rgba(0,0,0,0.3);
+}
+
+.box_logo {
+    margin-top: 10px;
+}
+
+.box_title {
+
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 44px;
+    color: #fff;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+
+.box_text__small {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+
+    color: #999999;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.box_input {
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px;
+    gap: 12px;
+
+    width: 350px;
+    height: 44px;
+
+    background: #F1F1F1;
+    border-radius: 22px;
+
+    margin: 0px auto;
+    margin-top: 39px;
+}
+
+.box_input img {
+    width: 40px;
+    height: 40px;
+}
+
+.box_input input {
+    border: none;
+    background: #f1f1f1;
+    height: 35px;
+    width: 80%;
+    border-radius: 22px;
+}
+
+.box_input input:focus-visible {
+    outline: 0px;
+}
+
+.box_input input::placeholder {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    /* identical to box height */
+
+    color: #999999;
+
+}
+
+.box_term {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 12px;
+    align-items: center;
+}
+
+/* .box_term input {
+    width: 16px;
+    height: 16px;
+    background: #F68B1F;
+    margin-right: 8px;
+} */
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    height: 20px;
+    width: 20px;
+    border: 1px solid #CCC;
+    border-radius: 50%;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #ff8e8d;
+    border-color: #ffff;
+    border: double 5px #ffff;
+}
+
+label[for="myCheckbox"] {
+    display: inline-block;
+    align-items: center;
+    margin-left: 5px;
+    font-size: 16px;
+}
+
+.box_term_text {
+    font-size: 15px;
+    line-height: 16px;
+    color: #fff;
+}
+
+.box_button_submit {
+    margin-top: 18px;
+    text-align: -webkit-center;
+}
+
+.box_button_submit button {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+
+    width: 200px;
+    height: 42px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    background: #F36D2C;
+    border-radius: 21px;
+    border: none;
+    color: #fff;
+}
+
+.box_button_submit button img {
+    margin-left: 13px;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+
+
+.box_term_text span a{
+    color: #F68B1F !important;
+    text-decoration: none !important;
+}
+
+.text-footer {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    bottom: 2%;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 16px;
+    color: #fff;
+    width: 100%;
+
+}
+
+
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    .box {
+        width: 80%;
+    }
+
+    .box_input {
+        width: 80%;
+    }
+
+    /* .text-footer {
+        bottom: 35px;
+    } */
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 180px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 150vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        display: none;
+    }
+
+    .text-title {
+        font-size: 22px;
+    }
+
+    .text-sub-title {
+        font-size: 20px;
+    }
+
+    .label_msisdn,
+    .label_pin {
+        font-size: 18px;
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+}

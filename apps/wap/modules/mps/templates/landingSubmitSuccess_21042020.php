@@ -1,0 +1,115 @@
+<?PHP
+echo '<script language="javascript" type="text/javascript">
+
+	window.onload = function() {
+		if (top.location != location) {
+			top.location.href = document.location.href ;
+		}
+	}
+
+</script>';
+?>
+
+<head>
+    <?php
+    header('X-Frame-Options: DENY');
+    ?>
+    <link rel="stylesheet" type="text/css" href="/css/landing-metfone.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css"/>
+</head>
+
+<body>
+<div class="bt-head">
+    <div class="w90">
+        <div class="float-left">
+            <img src="/images/logo-metfone.png" alt="">
+        </div>
+    </div>
+</div>
+<div id="wrapper">
+    <?php $sfUser = sfContext::getInstance()->getUser(); ?>
+    <?php
+    $sfCMD = sfContext::getInstance()->getUser();
+    $token = md5($sfUser->getAttribute('cpRequestId'));
+    $sfUser->setAttribute('csrf_token', $token);
+    // -- Test Cookie
+    sfContext::getInstance()->getResponse()->setCookie('csrf_token', $token, time() + 24 * 3600);
+    ?>
+
+    <?php if ($formCheckout->getDefault('charged') > 0): ?>
+    <div id="container">
+        <section>
+            <div class="center">
+                <div id="call_to_action">
+                    <div class="text-title">
+                        <?php
+                        //                        echo str_replace("_", " ", $sfUser->getAttribute('subServiceName', null));
+                        echo str_replace("_", " ", $sfUser->getAttribute('SOFTNAME', null));
+                        ?>
+                    </div>
+                    <?php echo $formCheckout->renderFormTag(url_for('mps/landingOtpSubmit'), array('method' => 'post', 'class' => 'form')) ?>
+                    <div class="label_msisdn">Enter OTP code:</div>
+                    <input type="hidden" id="csrf_token" value="<?php echo $token ?>" name="csrf_token"/>
+                    <?php
+                    if ($sfUser->getAttribute('error_message', null) != null):
+                        ?> <p style="color: red"> <?php
+                        echo $sfUser->getAttribute('error_message', null);
+                        ?> </p> <?php
+                    endif;
+
+                    $tmpmsisdn = $sfUser->getAttribute('msisdn', null);
+                    ?>
+                    <input type="text" maxlength="20" name="confirm_otp" id="pin" required value=""
+                           oninvalid="this.setCustomValidity('Enter OTP code')"
+                           oninput="setCustomValidity('')"
+                           title="Enter OTP code"/>
+                    <br/>
+                    <button type="submit" name="send_msisdn" id="send_pin" class="send_pin"
+                            value="">SUBMIT
+                    </button>
+                    <?php else: ?>
+                        <p>System error, can't pay</p>
+                        <a href="<?php echo url_for2('cancel', array('charged' => $formCheckout->getDefault('charged'))) ?>"
+                           class="link-cancel">
+                            <input type="button" value="Back" class="button-cancel"/>
+                        </a>
+                    <?php endif; ?>
+                </div>
+        </section>
+    </div>
+</div>
+<div class="footer">
+    <div class="container">
+        <div class="w80">
+            <div class="logo-footer">
+                <img src="/images/logo-metfone.png" alt="">
+            </div>
+            <div class="social-link">
+                <ul>
+                    <li>
+		                    <span class="fa-stack fa-lg">
+		                        <i class="fa fa-phone-square fa-stack-2x fa-inverse"></i>
+		                    </span>
+                        <span class="text">HOTLINE 1777</span>
+                    </li>
+
+                    <li>
+		                    <span class="fa-stack fa-lg">
+		                        <i class="fa fa-facebook-square fa-stack-2x fa-inverse"></i>
+		                    </span>
+                        <span class="text">/metfone.closer</span>
+                    </li>
+
+                    <li>
+		                    <span class="fa-stack fa-lg">
+		                        <i class="fa fa-globe fa-stack-2x fa-inverse"></i>
+		                    </span>
+                        <span class="text">www.metfone.com.kh</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</head>

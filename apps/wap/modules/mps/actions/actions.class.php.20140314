@@ -1,0 +1,262 @@
+<?php
+
+class mpsActions extends sfActions {
+
+    public function executeError404(sfWebRequest $request) {
+        
+    }
+
+    public function executeIndex(sfWebRequest $request) {
+        try {
+            $transId = $this->getUser()->getAttribute('transId', null);
+            //kiem tra xem co duoc active captcha khong
+            $captcha = $this->getUser()->getAttribute('captcha', null);
+            if (!MpsString::IsNullOrEmptyString($captcha) && ($captcha > 0)) {
+                $arrayCaptcha = IwUtil::genCap();
+                $this->getUser()->setAttribute('res', $arrayCaptcha['res']);
+                $this->getUser()->setAttribute('encrypted', IwUtil::enc_encrypt($arrayCaptcha['mcap']));
+            }
+            if (MpsString::IsNullOrEmptyString($transId)) {
+                $charged = 0;
+            } else {
+                $charged = 1;
+            }
+            $this->formCheckout = new MpsCheckoutForm(array('charged' => $charged));
+        } catch (sfError404Exception $ex) {
+            $this->getUser()->setFlash('error', $ex->getMessage(), true);
+            $this->redirect404();
+        }
+    }
+
+    public function executeValidate(sfWebRequest $request) {
+        try {
+            $dataParse = null;
+            $data = $request->getParameter('DATA', null);
+            $signature = $request->getParameter('SIG', null);
+            $cpCode = $request->getParameter('PRO', null);
+            $subServiceName = $request->getParameter('SUB', null);
+            $cmd = $request->getParameter('CMD', null);
+            $service = $request->getParameter('SER', null);
+            if (IwString::IsNullOrEmptyString($data) ||
+                    IwString::IsNullOrEmptyString($signature) ||
+                    IwString::IsNullOrEmptyString($cpCode) ||
+                    IwString::IsNullOrEmptyString($cmd) ||
+                    IwString::IsNullOrEmptyString($service)) {
+                $this->redirect404();
+            } else {
+
+                //get ip client
+                $clientIp = IwUtil::getClientIp();
+                $pos = strpos($clientIp, ",");
+                if ($pos !== false) {
+                    $arrayIP = explode(",", $clientIp);
+                    $clientIp = $arrayIP[0];
+                }
+                //medistack
+//                if ($subServiceName == 'MEDIASTACK') {
+//                    $this->getUser()->setAttribute('captcha', '1');
+//                }
+                $dataReturn = MpsUtil::doValidate($data, $signature, $cmd, $cpCode, $service, $subServiceName, $clientIp);
+                if (preg_match("/^http:\/{2}/", $dataReturn)) {
+                    $this->redirect($dataReturn);
+                }
+                parse_str($dataReturn, $dataParse);
+                $this->getUser()->getAttributeHolder()->clear();
+                if (!MpsString::IsNullOrEmptyString($dataParse['transId'])) {
+                    $this->getUser()->setAttribute('transId', $dataParse['transId']);
+                    if (!MpsString::IsNullOrEmptyString($dataParse['nameItem'])) {
+                        $this->getUser()->setAttribute('nameItem', $dataParse['nameItem']);
+                    } else if (!MpsString::IsNullOrEmptyString($dataParse['subService'])) {
+                        $this->getUser()->setAttribute('item', $dataParse['subService']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['price'])) {
+                        $this->getUser()->setAttribute('price', $dataParse['price']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['serviceName'])) {
+                        $this->getUser()->setAttribute('serviceName', $dataParse['serviceName']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['serviceCode'])) {
+                        $this->getUser()->setAttribute('serviceCode', $dataParse['serviceCode']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['subServiceName'])) {
+                        $this->getUser()->setAttribute('subServiceName', $dataParse['subServiceName']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['categoryName'])) {
+                        $this->getUser()->setAttribute('categoryName', $dataParse['categoryName']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['msisdn'])) {
+                        $this->getUser()->setAttribute('msisdn', $dataParse['msisdn']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['subsType'])) {
+                        $this->getUser()->setAttribute('subsType', $dataParse['subsType']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['source'])) {
+                        $this->getUser()->setAttribute('source', $dataParse['source']);
+                    }
+                    if (!MpsString::IsNullOrEmptyString($dataParse['cpRequestId'])) {
+                        $this->getUser()->setAttribute('cpRequestId', $dataParse['cpRequestId']);
+                    }
+                    $this->getUser()->setAttribute('cmd', $cmd);
+                    $this->getUser()->setAttribute('providerName', $dataParse['providerName']);
+                    $link = $this->getController()->genUrl('@mps_checkout');
+                } else {
+                    $link = $dataReturn;
+                    if (!preg_match("/^http:\/{2}/", $link) &&
+                            !MpsString::IsNullOrEmptyString($dataParse['SIG'])) {
+                        return $this->renderText($link);
+                    }
+                }
+                $this->redirect($link);
+            }
+        } catch (sfError404Exception $ex) {
+            $this->getUser()->setFlash('error', $ex->getMessage(), true);
+            $this->redirect404();
+        }
+    }
+
+    public function executePay(sfWebRequest $request) {
+        try {
+            //check captcha
+            $number = $request->getParameter('number', null);
+            $res = $this->getUser()->getAttribute('res', null);
+            //$decrypted = IwUtil::enc_decrypt($this->getUser()->getAttribute('encrypted')); 
+            $captcha = $this->getUser()->getAttribute('captcha', null);
+            if (!MpsString::IsNullOrEmptyString($captcha) && ($captcha > 0)) {
+                if (MpsString::IsNullOrEmptyString($number) ||
+                        $number != $res) {
+                    $this->getUser()->setAttribute('err_captcha', '1');
+                    $arrayCaptcha = IwUtil::genCaptCha();
+                    $this->getUser()->setAttribute('res', $arrayCaptcha['res']);
+                    $this->getUser()->setAttribute('encrypted', IwUtil::enc_encrypt($arrayCaptcha['mcap']));
+                    $link = $this->getController()->genUrl('@mps_checkout');
+                    $this->redirect($link);
+                }
+            }
+
+
+            //check token
+            $csrfToken = $this->getUser()->getAttribute('csrf_token', null);
+            $token = sfContext::getInstance()->getRequest()->getCookie('csrf_token');
+
+            //gan lai token
+            $form = new BaseForm();
+            $token_tmp = sha1($form->getCSRFToken() . strtotime("now"));
+            sfContext::getInstance()->getResponse()->setCookie('csrf_token', $token_tmp, time() + 24 * 3600);
+
+            if ($csrfToken != $token) {
+                $this->redirect404();
+            }
+
+            //get ip client
+            $clientIp = IwUtil::getClientIp();
+            $pos = strpos($clientIp, ",");
+//            if ($this->getUser()->getAttribute('subServiceName', null) == 'UPRO') {
+//                echo 'http client ip:   '.getenv('HTTP_CLIENT_IP');
+//                echo '</br>';
+//                echo 'http x forwarded for: '.getenv('HTTP_X_FORWARDED_FOR');
+//                echo '</br>';
+//                echo 'http x forwarded: '.getenv('HTTP_X_FORWARDED');
+//                echo '</br>';
+//                echo 'http  forwarded for: '.getenv('HTTP_FORWARDED_FOR');
+//                echo '</br>';
+//                echo 'http  forwarded: '.getenv('HTTP_FORWARDED');
+//                echo '</br>';
+//                echo 'remote addr: '.getenv('REMOTE_ADDR');
+//                echo '</br>';
+//                die($clientIp);
+//            }
+            if ($pos !== false) {
+                $arrayIP = explode(",", $clientIp);
+                $clientIp = $arrayIP[1];
+            }
+
+            //get data request
+            $transId = $this->getUser()->getAttribute('transId', null);
+            $cpRequestId = $this->getUser()->getAttribute('cpRequestId', null);
+            $serviceName = $this->getUser()->getAttribute('serviceName', null);
+            $serviceCode = $this->getUser()->getAttribute('serviceCode', null);
+            $subServiceName = $this->getUser()->getAttribute('subServiceName', null);
+            $providerName = $this->getUser()->getAttribute('providerName', null);
+            $categoryName = $this->getUser()->getAttribute('categoryName', null);
+            $msisdn = $this->getUser()->getAttribute('msisdn', null);
+            $cmd = $this->getUser()->getAttribute('cmd', null);
+            $price = $this->getUser()->getAttribute('price', null);
+            $subsType = $this->getUser()->getAttribute('subsType', null);
+            $source = $this->getUser()->getAttribute('source', null);
+            $nameItem = MpsString::utf8convert($this->getUser()->getAttribute('nameItem', null));
+
+            $charge_type = $request->getParameter('charge_type', null);
+            $url_return = null;
+            $url_return_tmp = $this->getUser()->getAttribute('url_return', null);
+            $this->getUser()->getAttributeHolder()->clear();
+            if (MpsString::IsNullOrEmptyString($transId) || MpsString::IsNullOrEmptyString($charge_type)) {
+                return $this->redirect404();
+            } else {
+//                $transId, $clientIp, $cpRequestId, $serviceName, $providerName, $price
+                if ($charge_type == '1') {
+                    $url_return = MpsUtil::doCharge($transId, $clientIp, $cpRequestId, $serviceName, $serviceCode, $subServiceName, $providerName, $price, $cmd, $categoryName, $msisdn, $source, $nameItem);
+                }
+                if (IwString::IsNullOrEmptyString($url_return)) {
+                    $this->url_return = $url_return_tmp;
+                } else {
+                    return $this->redirect($url_return);
+                }
+            }
+        } catch (sfError404Exception $ex) {
+            $this->getUser()->setFlash('error', $ex->getMessage(), true);
+            $this->redirect404();
+        }
+    }
+
+    public function executeMobile(sfWebRequest $request) {
+        try {
+            //get ip client
+            $clientIp = MpsUtil::getClientIp();
+            $pos = strpos($clientIp, ",");
+            if ($pos !== false) {
+                $arrayIP = explode(",", $clientIp);
+                $clientIp = $arrayIP[0];
+            }
+//            $listIP = getenv('HTTP_X_FORWARDED_FOR');
+//            $arrayIP = explode(",", $listIP);
+//            $clientIp = $arrayIP[0];
+
+            $data = $request->getParameter('DATA', null);
+            $signature = $request->getParameter('SIG', null);
+            $cpCode = $request->getParameter('PRO', null);
+            $service = $request->getParameter('SER', null);
+            $subServiceName = $request->getParameter('SUB', null);
+            $cmd = $request->getParameter('CMD', null);
+            if (IwString::IsNullOrEmptyString($data) ||
+                    IwString::IsNullOrEmptyString($signature) ||
+                    IwString::IsNullOrEmptyString($cpCode) ||
+                    IwString::IsNullOrEmptyString($service)) {
+                $this->redirect404();
+            } else {
+                $dataReturn = MpsUtil::getMobile($data, $signature, $cmd, $cpCode, $service, $subServiceName, $clientIp);
+                $link = $dataReturn;
+                parse_str($dataReturn, $dataParse);
+                if (!preg_match("/^http:\/{2}/", $link) &&
+                        !MpsString::IsNullOrEmptyString($dataParse['SIG'])) {
+                    return $this->renderText($link);
+                }
+                $this->redirect($link);
+            }
+        } catch (sfError404Exception $ex) {
+            $this->getUser()->setFlash('error', $ex->getMessage(), true);
+            $this->redirect404();
+        }
+    }
+
+    public function executeCancel(sfWebRequest $request) {
+        try {
+//            $url_return = ;
+            $this->getUser()->getAttributeHolder()->clear();
+            return $this->renderPartial('cancel');
+        } catch (sfError404Exception $ex) {
+            $this->getUser()->setFlash('error', $ex->getMessage(), true);
+            $this->redirect404();
+        }
+    }
+
+}

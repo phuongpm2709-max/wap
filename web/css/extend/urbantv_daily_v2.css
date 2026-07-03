@@ -1,0 +1,198 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Helvetica, Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+.main .header {
+  height: 105px;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+}
+.main .header__logo {
+  width: 200px;
+}
+.main .header__logo img {
+  width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
+}
+.main .content {
+  position: relative;
+  background: transparent url('/images/extend/urbantv_daily/CompositeLayer.png') no-repeat center;
+  background-size: cover;
+  min-height: 684px;
+}
+.main .content .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main .content .container .content-main {
+  width: 1200px;
+  height: 500px;
+  margin-top: 3%;
+  display: flex;
+}
+.main .content .container .content-main__left {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.main .content .container .content-main__left--item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.main .content .container .content-main__left--item h1 {
+  font-size: 35px;
+  margin-bottom: 50px;
+  width: 225px;
+  letter-spacing: -2px;
+  color: white;
+  font-weight: 900;
+}
+.main .content .container .content-main__left--item P {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: white;
+}
+.main .content .container .content-main__left--item .form-input {
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  padding: 14px;
+  width: 100%;
+}
+.main .content .container .content-main__left--item .show-in-mobile {
+  display: none;
+}
+.main .content .container .content-main__left--item button {
+  background-color: #df044e;
+  color: white;
+  padding: 8px 40px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 18px;
+  margin-left:30%;
+  margin-top:20%;
+}
+.main .content .container .content-main__left--item button:hover {
+  cursor: pointer;
+  opacity: 0.9;
+}
+.main .content .container .content-main__left--item img {
+  display: none;
+}
+.main .content .container .content-main__left--item .label {
+    margin-left:25%;
+ }
+.main .content .container .content-main__right {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.main .content .container .content-main__right--item {
+  width: 250px;
+}
+.main .content .container .content-main__right--item img {
+  margin-bottom: 50px;
+}
+.main .content .container .content-main__right--item .line {
+  height: 6px;
+  background-color: #df044e;
+  margin-bottom: 20px;
+}
+.main .content .container .content-main__right--item p {
+  font-size: 18px;
+  color: #df044e;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.5;
+}
+.info-label{
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.checkbox-infor{
+    margin-left: 5%;
+}
+@media screen and (max-width: 580px) {
+  .main .header {
+    height: 46px;
+    justify-content: center;
+  }
+  .main .header__logo img {
+    -o-object-fit: none;
+       object-fit: none;
+  }
+  .main .content {
+    background: transparent url('/images/extend/urbantv_daily/FONDO.png') no-repeat center;
+  }
+  .main .content .container .content-main {
+    width: auto;
+    height: auto;
+    flex-direction: column-reverse;
+    margin-top: 10%;
+  }
+  .main .content .container .content-main__left {
+    width: 100%;
+  }
+  .main .content .container .content-main__left--item h1 {
+    margin-bottom: 20px;
+    font-size: 25px;
+    letter-spacing: 0px;
+    width: 183px;
+  }
+  .main .content .container .content-main__left--item .show-in-mobile {
+    display: block;
+    width: 250px;
+  }
+  .main .content .container .content-main__left--item .show-in-mobile .line {
+    height: 6px;
+    background-color: #df044e;
+    margin-bottom: 30px;
+  }
+  .main .content .container .content-main__left--item .show-in-mobile p {
+    font-size: 18px;
+    color: #df044e;
+    font-weight: 900;
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 60px;
+  }
+  .main .content .container .content-main__left--item p {
+    font-size: 13px;
+  }
+  .main .content .container .content-main__left--item .label {
+    margin-left:30%;
+  }
+  .main .content .container .content-main__left--item button {
+    margin: 50px 0px 50px 30%;
+  }
+  .main .content .container .content-main__left--item img {
+    display: block;
+    width: 80%;
+    margin-bottom: 50px;
+    margin-left:25%;
+  }
+  .main .content .container .content-main__right {
+    display: none;
+  }
+}/*# sourceMappingURL=style.css.map */

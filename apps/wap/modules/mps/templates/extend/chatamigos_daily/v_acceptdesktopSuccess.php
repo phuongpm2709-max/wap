@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CHATAMIGOS_DAILY</title>
+    <link media="all" type="text/css" rel="stylesheet" href="/css/bootstrap.min.css">
+    <link media="all" type="text/css" rel="stylesheet" href="/css/extend/chatamigos_daily.css">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="text-center">
+            <p class="sub-header-1">Únete a Friend Connect, suscripción S/1.50 inc IGV diarios.</p>
+            <p class="sub-header-2">¡Muchos Amigos Conectados!</p>
+        </div>
+    </div>
+</header>
+<main class="main home-page">
+    <div class="home-header-body">
+        <div class="text-center">
+            <div class="block-img">
+                <img src="/images/extend/chatamigos/iphone.png">
+            </div>
+            <div class="call-to-action">
+                <div class="title">
+                    ¡Únete y diviértete!
+                </div>
+                <?php $sfUser = sfContext::getInstance()->getUser(); ?>
+                <?php
+                $sfCMD = sfContext::getInstance()->getUser();
+                $token = md5($sfUser->getAttribute('cpRequestId'));
+                $sfUser->setAttribute('csrf_token', $token);
+                // -- Test Cookie
+                sfContext::getInstance()->getResponse()->setCookie('csrf_token', $token, time() + 24 * 3600);
+                ?>
+                <?php if ($formCheckout->getDefault('charged') > 0): ?>
+                    <?php echo $formCheckout->renderFormTag(url_for('mps/landingVaaaAccept'), array('method' => 'post', 'class' => 'form')) ?>
+                    <?php
+                    $token = md5($sfUser->getAttribute('cpRequestId'));
+                    $sfUser->setAttribute('csrf_token', $token);
+                    // -- Test Cookie
+                    sfContext::getInstance()->getResponse()->setCookie('csrf_token', $token, time() + 24 * 3600);
+                    ?>
+
+                    <div>
+                        <?php
+                        if ($error_message != null):
+                            echo $sfUser->getAttribute('error_message', null);
+                        endif;
+                        ?>
+                    </div>
+                    <input type="hidden" id="csrf_token" value="<?php echo $token ?>" name="csrf_token"/>
+                    <button type="submit" name="send_pin" id="send_pin" class="send_pin"
+                            value="">ACCEPT
+                    </button>
+                <?php else: ?>
+                    <p>System error, can't pay</p>
+                    <a href="<?php echo url_for2('cancel', array('charged' => $formCheckout->getDefault('charged'))) ?>"
+                       class="link-cancel">
+                        <input type="button" value="Back" class="button-cancel"/>
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-text">
+        ¡Conoce Nuevos Amigos!
+    </div>
+    <div class="copyright">
+        Bienvenido a FRIEND CONNECT! El único Chat en Vivo exclusivo para usuarios Bitel. Costo del servicio S/1.50 inc
+        IGV por día, renovación automática. Para cancelar envía SALIR al 36000. Bitel no se hace responsable del
+        servicio ni de la publicidad. Servicio prestado por Mobiera, atención a clientes: soporte@mobiera.com.
+    </div>
+</footer>
+</body>
+</html>

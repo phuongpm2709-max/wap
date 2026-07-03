@@ -1,0 +1,161 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+/*HEADER*/
+.text-header{
+    color: #606060;
+    background: rgba(239,239,239,.75);
+    font-size: 10px;
+}
+
+/*BODY*/
+.home-page {
+    min-height: calc(100vh - 20px);
+    background-image: url("/images/extend/gamezone_daily/banner_1.jpg");
+    background-color: #fff;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.home-header-body {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.label_msisdn{
+    font-size: 22px;
+    color: #fff;
+    padding: 5px;
+
+}
+
+.call-to-action{
+    background: rgba(25, 140, 24,0.7);
+    -webkit-border-radius: 10px;
+    padding: 10px 20px;
+}
+
+#msisdn, #pin{
+    height: 40px;
+    color: #626069;
+    width: 50%;
+    text-align: center;
+    -webkit-border-radius: 5px;
+    border: 1px solid #626069;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    border: 1px solid #0b56fd;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    box-shadow: none;
+    width: 60%;
+    padding: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .5s ease-in-out;
+    margin: 10px auto;
+    background: #0b56fd !important;
+}
+
+#send_msisdn:hover, #send_pin:hover{
+    background-color: #fff !important;
+    color: #ed1c24;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+    margin-top: 20px;
+}
+
+#openerDialogTyC{
+    color: #fff;
+}
+
+#img-footer{
+    background: url("/images/extend/gamezone_daily/footer.png") no-repeat center;
+    position: absolute;
+    width: 100%;
+    height: 120px;
+    bottom: -60px;
+}
+
+
+/*FOOTER*/
+.footer {
+    background: rgba(239,239,239,.75);
+    color: #606060;
+    text-align: center;
+}
+
+.footer .footer-text{
+    font-size: 30px;
+}
+
+.footer .copyright{
+    background: rgba(239,239,239,.75);
+    color: #606060;
+    font-size: 10px;
+}
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    .home-page{
+        min-height: calc(100vh - 40px);
+    }
+
+    .home-header-body{
+        position: relative;
+        padding: 50px 0px;
+    }
+
+    .block-img img{
+        width: 150px;
+    }
+
+    .call-to-action{
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 200px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

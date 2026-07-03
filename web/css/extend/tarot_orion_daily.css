@@ -1,0 +1,300 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Jan 5, 2021, 11:33:38 AM
+    Author     : huongvt69
+*/
+
+body {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    font-family: "CALIBRI" !important;
+}
+
+#wrapper {
+    height: 100vh;
+    background-color: rgba(13, 156, 208, 0.356);
+    background-image: url("/images/extend/tarot_orion_daily/bg.jpg");
+    background-position: center;
+    position: relative;
+    background-repeat: no-repeat;
+    /*align-items: center;*/
+    background-size: cover;
+}
+
+
+.logo-cr {
+    display: block;
+}
+.logo-cr > img {
+    margin-top: 8%;
+     max-width: 400px;
+}
+
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    display: table;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 20px auto 0;
+    height: 100%;
+}
+
+.center {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    width: 50%;
+    height: 50%;
+    margin: 20px auto auto auto;
+    z-index: -1;
+    background-repeat: no-repeat;
+    background-position-x: center;
+    background-size: 100px;
+}
+
+#call_to_action {
+    display: inline-block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    border-radius: 10px;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.text-header {
+    padding: 3px 0px;
+    background: rgba(239, 239, 239, .75);
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    z-index: 10000;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.text-title {
+    display: block;
+    color: #007177;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.text-sub-title {
+    display: block;
+    color: #007177;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: lighter;
+}
+
+.img-top {
+    width: 100%;
+    height: 295px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.box-img {
+    position: absolute;
+    right: 120px;
+    bottom: 120px;
+}
+
+
+.label_msisdn, .label_pin {
+    font-size: 18px;
+    font-weight: lighter;
+    color: #fff;
+}
+
+.label_msisdn {
+    color: #fff;
+    font-size: 30px;
+}
+
+#msisdn, #pin {
+    display: block;
+    width: 200px;
+    height: 35px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    background: #eaf1fb;
+    border-radius: 4px;
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+    border-style: none
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #fff;
+}
+
+#terms a {
+    color: #00aff3d1;
+    text-decoration: underline
+}
+
+#send_msisdn, #send_pin, #send_clic {
+    cursor: pointer;
+    width: 120px;
+    height: 55px;
+    margin: 10px auto;
+    font-size: 24px;
+    line-height: 55px;
+    color: #fff;
+    background: rgb(112, 3, 255);
+    border: 0;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+}
+
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    padding: 3px 0px;
+    background: rgba(239, 239, 239, .75);
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+
+    #wrapper {
+        min-height: 101vh;
+    }
+
+    .img-top {
+        width: 100%;
+        height: 160px;
+        /*margin: 0 auto;*/
+    }
+
+    .logo-cr {
+        display: block;
+    }
+
+    #container section {
+        position: relative;
+        margin: 100px auto 0;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    .text-header {
+        background: transparent;
+        position: relative;
+    }
+
+    .text-header::after {
+        background: transparent;
+    }
+
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-top {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+    .img-top {
+        min-height: 150px;
+    }
+}
+
+@media (max-width: 320px) {
+    .img-top {
+        height: 130px;
+    }
+
+    .text-title {
+        font-size: 30px;
+    }
+
+    #send_msisdn {
+        font-size: 16px;
+    }
+
+    .text-header::after {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 150vh;
+    }
+
+    .img-top {
+        display: none;
+    }
+
+    #send_msisdn {
+        width: 90%;
+        padding-left: 25px;
+    }
+
+    .label_msisdn {
+        font-size: 16px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}
+
+
+@media only screen and (max-width: 480px) {
+    #wrapper {
+        background-image: url("/images/extend/tarot_orion_daily/bg2.jpg");
+        background-position: center;
+    }
+    .logo-cr > img {
+        max-width: 210px;
+        margin-top: 35%;
+    }    
+}

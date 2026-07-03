@@ -1,0 +1,257 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background: url('/images/extend/bg_lingmov_daily_308.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    /*position: absolute;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*height: 100%;*/
+    /*margin: 0 auto;*/
+    /*text-align: center;*/
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    /*display: table;*/
+    /*position: fixed;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*margin: 20px auto 0;*/
+    /*height: 100%;*/
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*text-align: center;*/
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.top_landing_test {
+    width: 100%;
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    margin-top: 40px;
+    background: rgba(15,6,57,0.85) none repeat scroll 0 0;
+    z-index: 10001;
+}
+
+.text-header {
+    padding: 2px 0px;
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10000;
+}
+
+#call_to_action {
+    /*display: inline-block;*/
+    /*vertical-align: middle;*/
+    /*position: relative;*/
+    /*margin: 0 auto;*/
+    /*z-index: 4;*/
+}
+
+.text-title {
+    font-size: 30px;
+    color: #fff;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-top {}
+
+.img-box {
+    width: 30%;
+    height: 100%;
+    min-height: 280px;
+    background: url('/images/extend/img_lingmov_daily_308.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn {
+    width: 90%;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #fff;
+}
+
+.label_pin {
+    width: 100%;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #fff;
+}
+
+#msisdn,
+#pin {
+    display: block;
+    width: 190px;
+    height: 45px;
+    margin: 5px auto;
+    padding-left: 20px;
+    text-align: center;
+    font-size: 25px;
+    color: #008c99;
+    border-radius: 0px;
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #ffffff;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    width: 241px;
+    height: 55px;
+    margin: 5px auto;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 50px;
+    color: #ffe800;
+    background: #e82344;
+    border-radius: 0;
+    border-bottom: 2px solid #e82344;
+    box-shadow: 0px 0px 15px 5px rgba(0,0,0,.55);
+    -moz-box-shadow: 0px 0px 15px 5px rgba(0,0,0,.55);
+    -webkit-box-shadow: 0px 0px 15px 5px rgba(0,0,0,.55);
+    border-style: none
+}
+
+#send_msisdn:active, #send_pin:active, #send_clic:active {
+    color: #79ccef;
+    background: #ff5370;
+}
+
+#send_msisdn:hover, #send_pin:hover, #send_clic:hover {
+    background: #e82344;
+    color: #79ccef;
+    cursor: default;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 2px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #FFF;
+    background: #e82344;
+}
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto 15px;
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    #send_msisdn,
+    #send_pin,
+    #send_clic,
+    #send_confirm,
+    #send_submit {
+        max-width: 90%;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-box {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+    .img-box {
+        min-height: 170px;
+    }
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 150px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    .img-box {
+        display: none;
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

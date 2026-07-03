@@ -1,0 +1,239 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background-color: #000;
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    /*position: absolute;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*height: 100%;*/
+    /*margin: 0 auto;*/
+    /*text-align: center;*/
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    /*display: table;*/
+    /*position: relative;*/
+    /*top: 0;*/
+    /*bottom: 0;*/
+    /*left: 0;*/
+    /*right: 0;*/
+    /*width: 90%;*/
+    /*margin: 0 auto;*/
+    /*height: 100%;*/
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*display: flex;*/
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+    z-index: 10000;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+#call_to_action {
+    display: inline-block;
+    position: relative;
+    margin: -10px auto 0;
+    padding: 10px 20px;
+    background: #64ffff;
+    background: -moz-linear-gradient(top, #64ffff 0%, #6400ac 100%);
+    background: -webkit-linear-gradient(top, #64ffff 0%, #6400ac 100%);
+    background: linear-gradient(to bottom, #64ffff 0%, #6400ac 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#64ffff', endColorstr='#6400ac', GradientType=0);
+    box-shadow: 5px 5px 15px -2px rgba(0, 0, 0, .69);
+
+}
+
+.text-title {
+    display: block;
+    color: #fff;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.text-sub-title {
+    display: block;
+    color: #fff604;
+    font-size: 25px;
+}
+
+
+.box-img {
+    max-width: 400px;
+    height: 350px;
+    margin: 0 auto;
+    background: url('/images/extend/tunemusik.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn, .label_pin {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: lighter;
+    color: #ffffff;
+}
+
+#msisdn, #pin {
+    display: block;
+    width: 200px;
+    height: 35px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    background: #eaf1fb;
+    border: 1px solid #1aaddb;
+    border-radius: 0;
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #ffffff;
+}
+
+#send_msisdn, #send_pin, #send_clic {
+    width: 243px;
+    height: 45px;
+    margin: 10px auto;
+    font-size: 20px;
+    line-height: 10px;
+    color: #000;
+    background-color: #64FFFF;
+    border: 0;
+    cursor: pointer;
+    transition: all .5s ease-in-out;
+    border: 2px solid transparent;
+    text-transform: uppercase;
+}
+
+#send_msisdn:hover, #send_pin:hover {
+    color: #fff;
+    border: 2px solid #64FFFF;
+    background-color: transparent;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 11px;
+    text-align: center;
+    color: #ffffff;
+    z-index: 9999;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .box-img {
+        width: 300px;
+        height: 250px;
+    }
+
+
+    #send_msisdn,
+    #send_pin,
+    #send_clic,
+    #send_confirm,
+    #send_submit {
+        max-width: 90%;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    #wrapper {
+        height: 130vh;
+    }
+
+    .box-img {
+        width: 250px;
+        height: 200px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    .box-img {
+        display: none;
+    }
+
+    #call_to_action{
+        padding: 0;
+    }
+
+    .text-title {
+        font-size: 20px;
+    }
+
+    .label_msisdn, .label_pin{
+        font-size: 18px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

@@ -1,0 +1,240 @@
+body {
+    margin: 0;
+    padding: 0
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background: url('/images/extend/bg_372.jpg'), linear-gradient(-45deg, #ff7c00 0%, #290a59 100%);
+    position: relative;
+    background-position: center;
+    background-repeat: repeat;
+    /*background-size: cover;*/
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    /*max-width: 100%;*/
+    /*min-height: 90vh;*/
+    /*padding: 0 2em;*/
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    /*display: flex;*/
+    /*justify-content: flex-end;*/
+    /*align-items: center;*/
+    /*height: 90%;*/
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: table-cell;*/
+    /*vertical-align: middle;*/
+    /*text-align: center;*/
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+#call_to_action {
+    display: inline-block;
+    margin: 10px auto;
+    text-align: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.60);
+}
+
+.text-title {
+    color: #f5e518;
+    font-size: 25px;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-top {
+    width: 30%;
+    height: 400px;
+    margin-bottom: 0;
+    background-image: url('/images/extend/img_372.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn,
+.label_pin {
+    margin: .5em 0;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+}
+
+#msisdn,
+#pin {
+    height: 40px;
+    color: #ccc;
+    width: 100%;
+    text-align: center;
+    margin: .5em 0;
+    border-radius: 8px;
+    border: 1px solid #39B54A;
+}
+
+#terms {
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+#openerDialogTyC {
+    font-size: 10px;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    background: #7bf2e9;
+    background: -moz-linear-gradient(left, #7bf2e9 0%, #bd10e0 100%);
+    background: -webkit-linear-gradient(left, #7bf2e9 0%, #bd10e0 100%);
+    background: linear-gradient(to right, #7bf2e9 0%, #bd10e0 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#7bf2e9', endColorstr='#bd10e0', GradientType=1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    width: 70%;
+    padding: .5em 0;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .5s ease-in-out;
+    margin: 10px 0;
+}
+
+#send_msisdn:hover,
+#send_pin:hover {
+    background-position: 0 -85px;
+}
+
+.text-footer {
+    color: #fff;
+    background: #6f419b;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: .5em 0;
+    font-size: 10px;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+/*@media only screen and (max-width: 767px) {*/
+/*    #container section {*/
+/*        justify-content: center;*/
+/*    }*/
+/*}*/
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        /*height: 100%;*/
+    }
+
+    #left,
+    #right {
+        display: none;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto 15px;
+        width: 100%;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    #send_msisdn,
+    #send_pin,
+    #send_clic,
+    #send_confirm,
+    #send_submit {
+        max-width: 90%;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-box {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+    #call_to_action {
+        display: contents;
+    }
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 150vh;
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+
+    /*.text-title {*/
+    /*    padding-top: 40px*/
+    /*}*/
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

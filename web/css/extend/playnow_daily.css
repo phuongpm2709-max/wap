@@ -1,0 +1,267 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background: url('/images/extend/bg_363.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 2px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    background: #00011c;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.text-header::after {
+    display: block;
+    height: 60px;
+    margin: 2px auto 0;
+    font-size: 20px;
+    line-height: 60px;
+    content: '¡Vive lo mejor de la musica!';
+    background-size: 700px 63px;
+}
+
+.top_landing_test {
+    width: 100%;
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    margin-top: 40px;
+    background: rgba(15,6,57,0.85) none repeat scroll 0 0;
+    z-index: 10001;
+}
+
+#call_to_action {
+    /*z-index: 9999;*/
+}
+
+.text-title {
+    padding: 10px;
+    font-size: 30px;
+    color: #fff;
+    background: #ff8415;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-top {
+    width: 100%;
+    height: 127px;
+    margin: 0 auto;
+    background-image: url('/images/extend/img_363.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.img-box {
+    width: 100%;
+    height: 150px;
+    /* background-image: url('/images/extend/img_395_2.gif'); */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn,
+.label_pin {
+    margin-top: 10px;
+    font-size: 20px;
+    color: #fff;
+}
+
+#msisdn,
+#pin {
+    display: block;
+    width: 200px;
+    height: 45px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 25px;
+    color: #191f6b;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+#terms {
+    width: 100%;
+    font-size: 12px;
+    margin: 10px auto 5px;
+    color: #fff;
+}
+
+#left {
+    position: absolute;
+    bottom: 10%;
+    width: 169px;
+    height: 34px;
+    /* background: url('/images/extend/img_342_left.png') center no-repeat; */
+    background-size: contain;
+}
+
+#right {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 159px;
+    background: url('/images/extend/img_363_footer.png') no-repeat center;
+    background-size: 1280px 159px;
+    z-index: 9999;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    width: 289px;
+    height: 50px;
+    margin: 10px auto;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 50px;
+    color: #fff;
+    background: url('/images/extend/img_363_button.png');
+    border: none
+}
+
+#send_msisdn:hover,
+#send_pin:hover {
+    background-position: 0 -50px;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 2px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #fff;
+    background: #00011c;
+    z-index: 9999;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    #wrapper {
+        height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .img-box {
+        margin: 0 auto 15px;
+        width: 100%;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    #send_msisdn,
+    #send_pin,
+    #send_clic,
+    #send_confirm,
+    #send_submit {
+        max-width: 90%;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-box {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+    .img-box {
+        min-height: 375px;
+    }
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 200px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper{
+        height: 160vh;
+    }
+
+    .img-box{
+        /*display: none;*/
+    }
+
+    #terms label {
+        font-size: 12px;
+    }
+
+    #right{
+        display: none;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

@@ -1,0 +1,146 @@
+body {
+    font-family: "Barlow Mono", "Helvetica Neue", Helvetica, Arial;
+}
+
+.container-bg {
+    height: 48rem;
+    display: flex;
+    justify-content: space-between;
+    background-image: url("/images/extend/indmusik_daily/IM-Bakground-editable-01.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.form1 {
+    width: 35rem;
+    padding-top: 120px;
+    padding-left: 50px;
+    position:absolute;
+    left:10%;
+}
+
+
+.logo {
+    background-image: url("/images/extend/indmusik_daily/LOGOIM-Bakground-editable-01.png");
+    height: 100px;
+    margin-top: 40px;
+    position:absolute;
+    left:50%;
+
+
+}
+
+.form2 {
+    width: 35rem;
+    padding-top: 120px;
+    position:absolute;
+    right:10%;
+}
+
+.form1-title{
+    position:absolute;    
+}
+
+.form1 .form1-title {
+    font-size: 38pt;
+    width: 85%;
+    text-align: left;
+    color: white;
+}
+
+.form1 .form {
+    color: white;
+    width: 24rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 250px;
+    font-size: 1;
+}
+
+.form1 .form .text {
+    padding-left: 10px;
+    width: 15rem;
+    background: white;
+    border-radius: 5px;
+    height: 35px;
+    border: none;
+    outline: none;
+    margin-bottom: 10px;
+
+
+}
+
+.form1 .form .form1-button {
+    padding-left: 10px;
+    width: 13rem;
+    background: orange;
+    border-radius: 5px;
+    height: 33px;
+    border: none;
+    outline: none;
+    margin-top: 50px;
+}
+
+.form1 .form .form1-checkbox span {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.form2 .form {
+    color: white;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 15pt;
+    gap: 30px;
+    justify-content: flex-end;
+}
+
+.form2 .form .form2-body {
+    width: 60%;
+}
+
+.form2 .form .form2-title1 {
+    color: white;
+    width: 90%;
+
+}
+
+.form2 .form .form2-title2 {
+    color: white;
+    width: 90%;
+    margin-top: 20px;
+}
+
+
+@media only screen and (max-width: 1000px) {
+    .form2{
+        right:0;
+        top:10%;
+        zoom:0.9;
+    }
+
+    .form1{
+        zoom:0.9;
+        left:0;
+        top:10%;
+    }
+  }
+
+  @media only screen and (max-width: 750px) {
+    .form2{
+        display:none;
+    }
+
+    .form1{
+        zoom:0.8;
+        left:0;
+        top:10%;
+    }
+  }
+
+ 
+
+

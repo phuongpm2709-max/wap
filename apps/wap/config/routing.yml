@@ -1,0 +1,112 @@
+# You can find more information about this file on the symfony website:
+# http://www.symfony-project.org/reference/1_4/en/10-Routing
+
+# default rules
+homepage:
+  url:   /
+  param: { module: main, action: index }
+
+  
+ 
+checkout:
+  url:     /checkout/  
+  param:   { module: checkout, action: index }
+  
+cancel:
+  url:    /cancel/:id
+  param:  { module: checkout, action: cancel, id: -1}
+  
+charge:
+  url:   /charge.html
+  param: { module: main, action: charge }
+  
+mobile:
+  url:    /mobile.html
+  param:  { module: main, action: mobile}  
+
+check:
+  url:    /check.html
+  param:  { module: main, action: check}  
+  
+header_ms:
+  url:    /headerenrichment.html
+  param:  {module: header, action: index}
+  
+# manhps@viettel.com.vn - them phan xu ly cho MPS
+mps_charge:
+  url:    /MPS/charge.html
+  param:  {module: mps, action: validate}
+  
+mps_checkout:
+  url:    /MPS/checkout/
+  param:  {module: mps, action: index}
+
+mps_landing:
+  url:    /MPS/landing/*
+  param:  {module: mps, action: landing}
+
+mps_landing_ussd:
+  url:    /MPS/landingUssd/*
+  param:  {module: mps, action: landingUssd}
+
+mps_landing_ussd_result:
+  url:    /MPS/landingUssdResult/*
+  param:  {module: mps, action: landingUssdResult}
+
+mps_landing_otp:
+  url:    /MPS/landing_otp/*
+  param:  {module: mps, action: landingSubmit}
+
+mps_landing_vaaa:
+  url:    /MPS/landing_vaaa/*
+  param:  {module: mps, action: landingVaaa}
+
+mps_landing_vaaa_accept:
+  url:    /MPS/landing_vaaa_accept/*
+  param:  {module: mps, action: landingVaaaSubmit}
+
+# manhps@viettel.com.vn - 07/07/2014 - them phan xu ly USSD
+mps_confirm:
+  url:    /MPS/confirm/
+  param:  {module: mps, action: confirm}  
+
+mps_cancel:
+  url:    /MPS/cancel/
+  param:  { module: mps, action: cancel}
+
+mps_mobile:
+  url:    /MPS/mobile.html
+  param:  { module: mps, action: mobile}
+
+login:
+  url:    /MPS/login.html
+  param:  { module: login, action: index}
+  
+mps_check:
+  url:    /MPS/check.html
+  param:  {module: check, action: index}
+  
+mps_otp:
+  url:    /MPS/otp.html
+  param:  {module: otp, action: index}
+  
+mps_authen:
+    url: /MPS/authen.html
+    param:  {module: authen, action: index}
+
+mps_auto_login:
+  url:    /MPS/autoLogin.html
+  param:  {module: mps, action: autoLogin}
+
+mps_authen_otp:
+    url: /MPS/authenOTP.html
+    param:  {module: authen, action: otp}
+   
+# generic rules
+# please, remove them by adding more specific rules
+default_index:
+  url:   /:module
+  param: { action: index }
+
+default:
+  url:   /:module/:action/*

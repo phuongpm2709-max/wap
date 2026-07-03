@@ -1,0 +1,232 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    font-family: 'helvetica';
+    background-color: rgba(13, 155, 208, 0.80);
+    background-image: url('/images/extend/bg_370.jpg');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    /*display: flex;*/
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 12px;
+    text-decoration: underline;
+    text-align: center;
+    color: #003D7B;
+    z-index: 10000;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+#call_to_action {
+    /*display: inline-block;*/
+    /*margin: 20px auto;*/
+}
+
+.text-title {
+    text-shadow: rgb(112, 67, 0) 3px 0px 0px, rgb(112, 67, 0) 2.83487px 0.981584px 0px, rgb(112, 67, 0) 2.35766px 1.85511px 0px, rgb(112, 67, 0) 1.62091px 2.52441px 0px, rgb(112, 67, 0) 0.705713px 2.91581px 0px, rgb(112, 67, 0) -0.287171px 2.98622px 0px, rgb(112, 67, 0) -1.24844px 2.72789px 0px, rgb(112, 67, 0) -2.07227px 2.16926px 0px, rgb(112, 67, 0) -2.66798px 1.37182px 0px, rgb(112, 67, 0) -2.96998px 0.42336px 0px, rgb(112, 67, 0) -2.94502px -0.571704px 0px, rgb(112, 67, 0) -2.59586px -1.50383px 0px, rgb(112, 67, 0) -1.96093px -2.27041px 0px, rgb(112, 67, 0) -1.11013px -2.78704px 0px, rgb(112, 67, 0) -0.137119px -2.99686px 0px, rgb(112, 67, 0) 0.850987px -2.87677px 0px, rgb(112, 67, 0) 1.74541px -2.43999px 0px, rgb(112, 67, 0) 2.44769px -1.73459px 0px, rgb(112, 67, 0) 2.88051px -0.838247px 0px;
+    display: block;
+    color: #ffce00;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.text-sub-title {
+    display: block;
+    color: #683b11;
+    font-size: 25px;
+}
+
+.img-top {
+    width: 100%;
+    /*height: 100px;*/
+    margin-bottom: 0;
+    /* background-image: url('/images/extend/img_395_1.png'); */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.img-box {
+    width: 100%;
+    /*height: 150px;*/
+    /* background-image: url('/images/extend/img_395_2.gif'); */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.label_msisdn,
+.label_pin {
+    font-size: 18px;
+    font-weight: lighter;
+    color: #6d6d6d;
+}
+
+#msisdn,
+#pin {
+    display: block;
+    width: 200px;
+    height: 35px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    background: #eaf1fb;
+    border: 1px solid #e59a3b;
+    border-radius: 0;
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+}
+
+#terms {
+    margin: 10px auto 0;
+    color: #18587B;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    width: 200px;
+    height: 45px;
+    margin: 10px auto;
+    font-size: 20px;
+    line-height: 10px;
+    color: #e6d821;
+    border-radius: 30px;
+    background: #d71c24;
+    border: 0;
+    text-transform: uppercase
+}
+
+#send_msisdn:hover,
+#send_pin:hover {
+    background-position: 0 -85px;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 11px;
+    text-align: center;
+    color: #CB3D7B;
+    font-weight: 700;
+    text-decoration: underline;
+    z-index: 9999;
+}
+
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+
+    #wrapper {
+        min-height: 101vh;
+    }
+
+    .center {
+        flex-direction: column;
+    }
+
+    .text-footer {
+        background-color: transparent;
+    }
+
+    .text-header{
+        background: transparent;
+    }
+
+
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .img-top {
+        width: 100%;
+    }
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+
+    .text-title {
+        font-size: 30px;
+    }
+
+    #send_msisdn {
+        font-size: 16px;
+    }
+
+    .text-header::after {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 240px) {
+    #wrapper {
+        height: 160vh;
+    }
+
+    .img-top {
+        display: none;
+    }
+
+    #send_msisdn {
+        width: 90%;
+    }
+
+    .label_msisdn {
+        font-size: 16px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}

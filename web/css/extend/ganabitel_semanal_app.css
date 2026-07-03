@@ -1,0 +1,131 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 101vh;
+    font-family: 'helvetica';
+    background-color: rgba(13, 155, 208,0.80);
+    background-image: url('/images/extend/ganabitel_semanal_app.png');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+#call_to_action {
+    display: inline-block;
+    margin: 20px auto;
+    margin-top: 45px;
+    padding: 0 20px;
+    background-color: rgba(255,255,255,0.90);
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 10px;
+    text-align: center;
+    color: #014b55;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+.text-title {
+    display: block;
+    color: #007177;
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.text-sub-title {
+    display: block;
+    color: #007177;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: lighter;
+}
+.img-top {
+    width: 100%;
+    height: 295px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.label_msisdn {
+    font-size: 20px;
+    color: #007177;
+}
+
+#msisdn, #pin {
+    display: block;
+    width: 200px;
+    height: 38px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #f5f5f5;
+    background: #014b55;
+    border: 0;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+}
+#terms {
+    margin: 10px auto 0;
+}
+#terms a {
+    color: #551A8B;
+    text-decoration: underline
+}
+#send_msisdn, #send_pin, #send_clic {
+    width: 243px;
+    height: 45px;
+    margin: 10px auto;
+    margin-bottom: 30px;
+    font-size: 20px;
+    line-height: 10px;
+    color: #005d63;
+    border-radius: 20px;
+    background: #fdee00;
+    border: 0;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 10px;
+    text-align: center;
+    color: #014b55;
+    z-index: 9999;
+}

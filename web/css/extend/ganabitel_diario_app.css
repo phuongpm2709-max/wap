@@ -1,0 +1,140 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    position: relative;
+}
+
+#wrapper {
+    height: 101vh;
+    font-family: 'helvetica';
+    background-color: rgba(13, 155, 208,0.80);
+    background-image: url('/images/extend/ganabitel_diario_app.png');
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+#container section {
+    width: 100%;
+    text-align: center;
+}
+
+.center {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.text-header {
+    padding: 15px 0px;
+    font-size: 10px;
+    text-align: center;
+    color: #006d77;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+#call_to_action {
+    display: inline-block;
+    background-color: rgba(0,172,179,0.90);
+    padding-left: 5px;
+    padding-right: 5px;
+    margin: 0px 10px;
+}
+.box {
+    font-size: 18px;
+    color: #fff;
+    margin-top: 30px;
+}
+
+.text-title {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.text-sub-title {
+    display: block;
+    font-weight: lighter;
+}
+
+.img-top {
+    width: 100%;
+    height: 295px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.box-img {
+    height: 100px;
+    background-image: url('/images/extend/ganabitel_logo.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+.label_msisdn, .label_pin {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: lighter;
+    color: #ffffff;
+}
+
+#msisdn, #pin {
+    display: block;
+    width: 200px;
+    height: 45px;
+    margin: 10px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    background: #eaf1fb;
+    border: 1px solid #1aaddb;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+}
+#terms {
+    margin: 10px auto 0;
+    color: #ffffff;
+}
+#send_msisdn, #send_pin, #send_clic {
+    width: 243px;
+    height: 45px;
+    margin: 10px auto;
+    font-size: 20px;
+    line-height: 10px;
+    color: #0bcedd;
+    border-radius: 20px;
+    background: #FFF;
+    border: 0;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+}
+
+.text-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 11px;
+    text-align: center;
+    color: #006d77;
+    z-index: 9999;
+}

@@ -1,0 +1,138 @@
+body {
+    font-family: "Barlow Mono", "Helvetica Neue", Helvetica, Arial;
+}
+
+.container-bg {
+    height: 768px;
+    background-image: url("/images/extend/bpodcast_daily/CompositeLayer_6.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.logo-b{
+    background-image: url("/images/extend/bpodcast_daily/CompositeLayer.png"); 
+    background-repeat: no-repeat;
+    height: 303px;
+    margin-bottom: -140px;
+}
+
+.container-bg table{
+    table-layout: auto;
+}
+
+.content-left{
+    position: absolute;
+    top: 20%;
+    left: 12%;
+}
+
+.table-left{
+    text-align: center;
+}
+
+.content-0{
+    font-family: lato;
+    font-size: 33px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.content-1{
+    font-size: 18px;
+    color: #ffffff;
+    font-family: helvetica neue;
+    margin-top: 15px;
+    margin-bottom:15px;
+}
+
+.txt-input{
+    width: 266px;
+    height: 56px;
+    border-radius: 50px;
+    border: 1px solid white;
+    margin-left: 20px;
+}
+
+.content-2{
+    font-family: helvetica neue;
+    font-size: 13px;
+}
+
+.content-2 span{
+    font-family: helvetica neue;
+    font-size: 13px;
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.send_msisdn, .send_pin {
+    background-color: #f4e60e;
+    border: 1px solid none;
+    border-radius: 50px;
+    width: 181px;
+    height: 44px;
+    cursor: pointer;
+
+}
+
+.table-right{
+    text-align: right;
+}
+
+.container-bg{
+    display: flex;
+}
+
+.content-right{
+    padding-top: 140px;
+    top: 2%;
+    right: 15%;
+    position: absolute;
+
+}
+
+.content-3{
+    font-family: lato;
+    font-size: 25px;
+    color: #ffed00;
+}
+
+.line{
+    background-image: url("/images/extend/bpodcast_daily/Linea_3.png");
+    background-repeat: no-repeat;
+    height: 6px;
+    margin-left: 20px;
+}
+
+.img-content{
+    margin-top: 72px;
+    margin-bottom: -65px;
+    max-width:none;
+    background-image: url("/images/extend/bpodcast_daily/iDescubre_podca.png");
+    height: 121px;
+    background-repeat: no-repeat;
+    margin-left: -175px;
+}
+
+.img-content2{
+    max-width:none;
+    background-image: url("/images/extend/bpodcast_daily/img-content.png");
+    height: 297px;
+    background-repeat: no-repeat;
+    margin-left: -205px;
+}
+
+@media only screen and (max-width: 1000px) {
+    .content-right{
+        zoom:0.8;
+        right:0;
+        top:15%;
+    }
+  }
+
+  @media only screen and (max-width: 800px) {
+    .content-right{
+        display:none;
+    }
+  }

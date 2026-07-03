@@ -1,0 +1,155 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+/*HEADER*/
+.header {
+    overflow: hidden;
+    color: #fff;
+    font-size: 10px;
+    background: #061b43;
+}
+
+
+/*BODY*/
+.home-page {
+    min-height: calc(100vh - 25px);
+    background-color: #061b43;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.home-header-body {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.label_msisdn{
+    font-size: 20px;
+    color: #fff;
+    padding: 5px;
+
+}
+
+.call-to-action{
+    padding: 20px;
+    background: #04132f;
+    margin-top: 10px;
+}
+
+
+
+#msisdn, #pin{
+    height: 40px;
+    color: #626069;
+    width: 100%;
+    text-align: center;
+    border: 1px solid #626069;
+}
+
+#send_msisdn,
+#send_pin,
+#send_clic,
+#send_confirm,
+#send_submit {
+    background: #ff6400;
+    border: 1px solid #ff6400;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    width: 60%;
+    padding: .5em 0;
+    text-transform: uppercase;
+    transition: all .5s ease-in-out;
+    margin: 10px auto;
+}
+
+#send_msisdn:hover, #send_pin:hover{
+    background-color: #fff !important;
+    color: #ed1c24;
+}
+
+#terms_and_conditions {
+    transform: scale(1.5);
+    margin-top: 20px;
+}
+
+#openerDialogTyC{
+    color: #fff;
+}
+
+
+
+/*FOOTER*/
+.footer {
+    background: #00011f;
+    color: #fff;
+    text-align: center;
+}
+
+.footer .footer-text{
+    font-size: 30px;
+}
+
+.footer .copyright{
+    background: #061b43;
+    color: #fff;
+    font-size: 10px;
+}
+
+/* All Mobile Sizes */
+@media only screen and (max-width: 767px) {
+    .home-page {
+        min-height: calc(100vh - 30px);
+    }
+
+    .home-header-body{
+        position: relative;
+        padding: 50px 0px;
+    }
+
+    .block-img img{
+        width: 230px;
+        height: 150px;
+    }
+
+    .call-to-action{
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+/* Mobile Landscape Size */
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+}
+
+/* Mobile Portrait Size */
+@media only screen and (max-width: 479px) {
+
+}
+
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+
+}
+
+@media (max-width: 320px) {
+    .img-box {
+        min-height: 200px;
+    }
+}
+
+/* Retina Devices */
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (   min--moz-device-pixel-ratio: 2), only screen and (   -moz-min-device-pixel-ratio: 2), only screen and (     -o-min-device-pixel-ratio: 2/1), only screen and (        min-device-pixel-ratio: 2), only screen and (                min-resolution: 192dpi), only screen and (                min-resolution: 2dppx) {
+
+}
